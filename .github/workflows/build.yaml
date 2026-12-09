@@ -1,0 +1,40 @@
+name: Docker Build and Push
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  IMAGE_NAME: docker.io/charlesph/bank-sequelize
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Docker Login
+        run: |
+          echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login \
+            -u "${{ secrets.DOCKERHUB_USERNAME }}" \
+            --password-stdin
+
+      - name: Docker Build
+        run: |
+          docker build \
+            -t $IMAGE_NAME:latest \
+            -t $IMAGE_NAME:${GITHUB_SHA::7} \
+            .
+
+      - name: Docker Push
+        run: |
+          docker push $IMAGE_NAME:latest
+          docker push $IMAGE_NAME:${GITHUB_SHA::7}
+
+      - name: Docker Logout
+        if: always()
+        run: docker logout
