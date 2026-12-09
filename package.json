@@ -1,0 +1,37 @@
+{
+  "name": "hari3",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon src/server.js",
+    "migrate:up": "node src/db/migrations/ up",
+    "migrate:down": "node src/db/migrations/ down",
+    "seeder:up": "node src/db/seeders/ up",
+    "seeder:down": "node src/db/seeders/ down",
+    "db:migrate": "npx sequelize-cli db:migrate --config src/config/config.js --migrations-path src/migrations",
+    "db:seeder": "npx sequelize-cli db:seed:all --config src/config/config.js --seeders-path src/seeders"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "oracledb": "^26.1.0",
+    "sequelize": "^6.37.8",
+    "swagger-ui-express": "^5.0.1",
+    "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  },
+  "allowScripts": {
+    "oracledb@26.1.0": true,
+    "@scarf/scarf": false
+  }
+}

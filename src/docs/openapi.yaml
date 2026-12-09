@@ -1,0 +1,352 @@
+openapi: 3.0.3
+
+info:
+  title: Simple Banking
+  version: 1.0.0
+  description: API sederhana untuk materi belajar REST API dan Swagger
+
+servers:
+  - url: http://localhost:3000
+  - url: https://iniguepunya.com
+
+tags:
+  - name: Branches
+  - name: Customers
+  - name: Accounts
+  - name: Transfer
+
+paths:
+
+  /api/branches:
+    get:
+      tags:
+        - Cabang
+      summary: Ambil daftar cabang
+
+      responses:
+        "200":
+          description: Berhasil mengambil data cabang
+
+        "500":
+          description: Internal server error
+
+  /api/customers:
+    get:
+      tags:
+        - Customers
+      summary: Ambil seluruh data customer
+
+      responses:
+        "200":
+          description: Berhasil mengambil data customer
+
+        "500":
+          description: Internal server error
+
+    post:
+      tags:
+        - Customers
+      summary: Buat customer baru
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCustomerRequest'
+
+      responses:
+        "201":
+          description: Customer berhasil dibuat
+
+        "400":
+          description: Request tidak valid
+
+  /api/customers/{id}:
+    get:
+      tags:
+        - Customers
+      summary: Ambil customer berdasarkan id
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+      responses:
+        "200":
+          description: Berhasil mengambil data customer
+
+        "404":
+          description: Customer tidak ditemukan
+
+    put:
+      tags:
+        - Customers
+      summary: Update customer
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCustomerRequest'
+
+      responses:
+        "200":
+          description: Customer berhasil diupdate
+
+        "404":
+          description: Customer tidak ditemukan
+
+    delete:
+      tags:
+        - Customers
+      summary: Hapus customer
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+      responses:
+        "200":
+          description: Customer berhasil dihapus
+
+        "404":
+          description: Customer tidak ditemukan
+
+  /api/customers/{id}/accounts:
+    get:
+      tags:
+        - Accounts
+      summary: Ambil account berdasarkan customer id
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+      responses:
+        "200":
+          description: Berhasil mengambil data account
+
+        "404":
+          description: Customer tidak ditemukan
+
+  /api/accounts/{id}:
+    get:
+      tags:
+        - Accounts
+      summary: Ambil detail account
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+      responses:
+        "200":
+          description: Berhasil mengambil data account
+
+        "404":
+          description: Account tidak ditemukan
+
+  /api/accounts/{id}/transaction:
+    get:
+      tags:
+        - Accounts
+      summary: Ambil histori transaksi account
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+      responses:
+        "200":
+          description: Berhasil mengambil histori transaksi
+
+        "404":
+          description: Account tidak ditemukan
+
+  /api/transfer:
+    post:
+      tags:
+        - Transfer
+      summary: Buat transfer baru
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTransferRequest'
+
+      responses:
+        "201":
+          description: Transfer berhasil
+
+        "400":
+          description: Request tidak valid
+
+components:
+
+  schemas:
+
+    Branch:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+
+        branchCode:
+          type: string
+          example: BNI-1
+
+        nameBranch:
+          type: string
+          example: BNI Kota
+
+        address:
+          type: string
+          example: Jakarta
+
+    Customer:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+
+        cifNo:
+          type: string
+          example: CIF-001
+
+        fullName:
+          type: string
+          example: Febri Contoh
+
+        segment:
+          type: string
+          example: UMKM
+
+        branchId:
+          type: string
+          example: BNI-1
+
+    Account:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+
+        noAccount:
+          type: string
+          example: "112211"
+
+        balance:
+          type: number
+          example: 200000
+
+        status:
+          type: string
+          example: ACTIVE
+
+        customerId:
+          type: integer
+          example: 1
+
+    Transfer:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+
+        refNo:
+          type: string
+          example: SIM-001
+
+        fromAccountId:
+          type: integer
+          example: 1
+
+        toAccountId:
+          type: integer
+          example: 2
+
+        amount:
+          type: number
+          example: 50000
+
+    CreateCustomerRequest:
+      type: object
+      required:
+        - cifNo
+        - fullName
+        - segment
+        - branchId
+
+      properties:
+        cifNo:
+          type: string
+
+        fullName:
+          type: string
+
+        segment:
+          type: string
+
+        branchId:
+          type: string
+
+    UpdateCustomerRequest:
+      type: object
+
+      properties:
+        fullName:
+          type: string
+
+        segment:
+          type: string
+
+        branchId:
+          type: string
+
+    CreateTransferRequest:
+      type: object
+
+      required:
+        - fromAccountId
+        - toAccountId
+        - amount
+
+      properties:
+        fromAccountId:
+          type: integer
+
+        toAccountId:
+          type: integer
+
+        amount:
+          type: number
